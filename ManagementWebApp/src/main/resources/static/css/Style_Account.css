@@ -1,0 +1,82 @@
+body{
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(120deg,#2980b9, #8e44ad);
+  height: 100%;
+  overflow: hidden;
+}
+
+.center{
+  padding: 3%;
+  position: absolute;
+  text-decoration: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 45%;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 10px 10px 15px rgba(0,0,0,0.05);
+}
+
+img{
+  margin-left: 36%;
+}
+
+.tabella-account
+{
+  width: 100%;
+}
+.tabella-account td
+{
+  padding: 0px 20px 15px 20px;
+}
+
+.tabella-account input[type="text"]
+{
+  width: 100%;
+}
+.tabella-account label{
+  position: relative;
+  left: 5px;
+  color: #adadad;
+  transform: translateY(-50%);
+  font-size: 16px;
+  pointer-events: none;
+  transition: .5s;
+}
+
+.logo{
+  transform: scale(0.5);
+}
+
+.Style_Button{
+  background: #2691d9;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  text-align: center;
+  border: 2px solid;
+  width: 210%;
+  padding: 5%;
+  color: #e9f4fb;
+  margin-top: 5%;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+}
+.Style_Button:hover{
+
+  border-color: #8e44ad;
+  transition: .5s;  
+}
+a{
+
+  font-size: 16px;
+  color: #e9f4fb;
+  text-decoration: none;
+}
+a:visited { 
+	text-decoration: none; 
+	color: #e9f4fb; 
+}

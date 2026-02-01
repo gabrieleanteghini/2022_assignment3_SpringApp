@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script type="text/javascript" th:src="@{/js/AccountDR.js}"></script>
+    <link rel="stylesheet" th:href="@{/css/form_style.css}">
+    <link rel="stylesheet" th:href="@{/css/Style_Account.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <title>Account</title>
+  </head>
+  <body>
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a class="navbar-brand">MWA</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+          	<a class="nav-link" th:href=@{/Home(idUtente=${idUtente})}>Home <span class="sr-only">(current)</span></a> 
+          </li>
+        </ul>
+       </div>
+    </nav>
+
+    <div class="center">
+      <img th:src="@{/image/user_logo.png}" alt="Logo Utente" class="logo">
+      <form method="post" th:action="@{/Home/Account/ModificaAccount}">
+      <table class="tabella-account">
+        <tr>
+          <td>
+            <label>Nome:</label>
+            <div th:if="${!isModificabile}">
+            	<input type="text" name="input" th:value="${Nome}" disabled="disabled" />
+            </div>
+            
+            <div th:if="${isModificabile}">
+            	<input type="text" name="Nome" th:value="${Nome}" />
+            </div>
+          </td>
+          <td>
+            <label>Cognome:</label>       
+             <div th:if="${!isModificabile}">
+            	<input type="text" name="input" th:value="${Cognome}" disabled="disabled" />
+            </div>
+            
+            <div th:if="${isModificabile}">
+            	<input type="text" name="Cognome" th:value="${Cognome}"/>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label>Email:</label>           
+             <div th:if="${!isModificabile}">
+            	<input type="text" name="input" th:value="${Email}" disabled="disabled" />
+            </div>
+            
+            <div th:if="${isModificabile}">
+            	<input type="text" name="Email" th:value="${Email}" />
+            </div>
+          </td>
+          <td>
+            <label>Password:</label>          
+             <div th:if="${!isModificabile}">
+            	<input type="text" name="input" value="******" disabled="disabled" />
+            </div>
+            
+            <div th:if="${isModificabile}">
+            	<input type="text" name="Password" value="" />
+            </div>
+          </td>
+        </tr>
+        <tr>  
+          <td>
+            <div class="Style_Button" th:if="${!isModificabile}">
+              <a th:href="@{/Home/Account/ModificaAccount(idUtente=${idUtente})}">Modifica</a>
+            </div>
+            
+            <div th:if="${isModificabile}">
+              <input type="hidden" name="idUtente" th:value="${idUtente}"/>
+              <button class="Style_Button">Salva</button>
+            </div>
+          </td>
+        </tr>
+      </table>      
+      </form>
+    </div>
+  </body>
+</html>

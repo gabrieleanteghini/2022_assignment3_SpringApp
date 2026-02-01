@@ -1,0 +1,49 @@
+body{
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(120deg,#2980b9, #8e44ad);
+  height: 100vh;
+  overflow: hidden;
+}
+.center{
+  padding: 3%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 400px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 10px 10px 15px rgba(0,0,0,0.05);
+}
+
+a{
+
+  font-size: 18px;
+  color: #e9f4fb;
+  text-decoration: none;
+
+}
+.Style_Button{
+  background: #2691d9;
+  border-radius: 25px;
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+  top: 50%;
+  left: 50%;
+  font-size: 18px;
+  text-align: center;
+  border: 2px solid;
+  padding: 5%;
+  color: #e9f4fb;
+
+}
+
+.Style_Button:hover{
+
+  border-color: #8e44ad;
+  transition: .5s;
+  text-decoration: none;  
+}

@@ -1,0 +1,52 @@
+body{
+    padding: 0;
+    background: linear-gradient(120deg,#2980b9, #8e44ad);
+  }
+
+  .center{
+    position: absolute;
+    /*top: 50%;*/
+    margin-top: 10%;
+    left: /*50%;*/15%;
+    /*transform: translate(-50%, -50%);*/
+    width: 70%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 10px 10px 15px rgba(0,0,0,0.05);
+    padding-bottom: 20px;
+  }
+
+  .center h1{
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid silver;
+    color: #2980b9;
+  }
+  
+  .button-delete-project{
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    padding: 10px;
+    height: fit-content;
+    width: fit-content;
+  }
+
+  .tabelle-membri
+  {
+    padding: 0 40px 0 40px;
+  }
+  .tabelle-membri th
+  {
+    padding: 0 10px 0 10px;
+  }
+
+  .table-aggiungi-membro input[name="ruolo"]:read-only
+  {
+    background-color: silver;
+  }
+  .select-option{
+  	margin-top: 1%; 
+  	margin-bottom: 1%
+  }
+  /*FINE LAYOUT PAGINA PRINCIPALE*/

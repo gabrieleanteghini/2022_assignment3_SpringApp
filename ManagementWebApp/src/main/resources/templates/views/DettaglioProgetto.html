@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <title>Progetti</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <!--<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">-->    
+    <link rel="stylesheet" th:href="@{/css/form_style.css}">
+	<link rel="stylesheet" th:href="@{/css/Style_DettaglioProgetto.css}">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script type="text/javascript" th:src="@{/js/DettaglioProgettoDR.js}"></script>
+  </head>
+  <body>
+
+     <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a class="navbar-brand">MWA</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+          	<a class="nav-link" th:href=@{/Home(idUtente=${idUtente})}>Home <span class="sr-only">(current)</span></a> 
+          </li>
+        </ul>
+       </div>
+    </nav>
+
+    <div class="center">
+      <h1>Dettaglio del Progetto</h1>
+      <div th:if="${tipoUtente == 'DirectorOfProjectManagement'}">
+        <form method="post" th:action="@{/Home/Progetti/EliminaProgetto}">
+          <input type="hidden" name="idUtente" th:value="${idUtente}"/>
+          <input type="hidden" name="idProgetto" th:value="${progetto.idProgetto}"/>
+          <button class="mwa-button button-delete-project">-</button>
+        </form>
+     </div>
+      <div class="informazioni-progetto" th:object="${progetto}">
+
+        <form name="form-info-progetto" class="mwa-form" th:action="@{/api/DettaglioProgetto/Salva?idUtente={idUtente}(idUtente=${idUtente})}" method="post">
+          <input type="hidden" th:field="*{idProgetto}"/>
+          <div class="txt_field">
+            <input type="text" th:field="*{nomeProgetto}" maxlength="255"/>
+            <span></span>
+            <label class="fixed_label">Nome</label>
+          </div>
+          <div class="txt_field">
+            <textarea th:field="*{descrizioneProgetto}" maxlength="255"></textarea>
+            <span></span>
+            <label class="fixed_label">Descrizione</label>
+          </div>
+          <div class="txt_field">
+            <input type="number" th:field="*{costo}"/>
+            <span></span>
+            <label class="fixed_label">Costo</label>
+          </div>
+
+          <div class="txt_field">
+            <input type="date" th:field="*{dataInizio}"/>
+            <span></span>
+            <label class="fixed_label">Data Inizio</label>
+          </div>
+
+          <div class="txt_field">
+            <input type="date" th:field="*{dataFine}"/>
+            <span></span>
+            <label class="fixed_label">Data Fine</label>
+          </div>
+          
+          <div class="txt_field">
+            <input type="number" th:field="*{costoEffettivo}"/>
+            <span></span>
+            <label class="fixed_label">Costo Effettivo</label>
+          </div>
+
+          <div th:if="${progetto.getStato().toString() == 'Concluso'}" class="txt_field">
+            <input type="date" th:field="*{dataFineEffettiva}"/>
+            <span></span>
+            <label class="fixed_label">Data Fine Effettiva</label>
+          </div>       
+          <div th:if="${tipoUtente != 'MembroTeam'}" class="txt_field">
+          <span></span>
+					<select class = "select-option" name="statoProgetto">
+						<option value=""></option>
+					    <option value="Concluso">Concluso</option>
+					</select>
+            
+            <label class="fixed_label">Stato del progetto</label>
+            
+          </div>
+        </form>
+
+        <div th:object="${membriProgetto}" class="tabelle-membri">
+          <span></span>
+          <label class="mwa-label-font">Membri Team: </label>
+          <table>
+            <tr class="mwa-label-font"><th>Nome Cognome</th><th>Ruolo</th><th></th></tr>
+            <tr th:each="membro : ${membriProgetto}" th:object="${membro}">
+              <td th:text="*{nome} + ' ' + *{cognome}"></td>
+              <td th:text="*{progetti[0].ruolo}"></td>
+              <td><button th:if="${tipoUtente != 'MembroTeam'}" class="mwa-button" name="button-rimuovi-membro" style="visibility: hidden;">-
+                <form th:action="@{/api/DettaglioProgetto/RimuoviMembro}" method="post">
+                  <input type="hidden" name="idUtente"   th:value="*{idUtente}"/>
+                  <input type="hidden" name="idProgetto" th:value="${progetto.idProgetto}"/>
+                </form>
+                </button></td>
+            </tr>
+          </table>
+          <div class="mwa-divisore"></div>
+        </div>
+
+        <div th:if="${tipoUtente != 'MembroTeam'}" class="tabelle-membri">
+            <table class="table-aggiungi-membro">
+              <tr class="mwa-label-font"><th>Membro</th><th>Ruolo</th><th></th></tr>
+              <tr>
+                <form class="mwa-form" th:action="@{/api/DettaglioProgetto/AggiungiMembro}" method="post">
+                  <input type="hidden" name="idProgetto" th:value="${progetto.idProgetto}"/>
+                  <td>
+                    <select name="idUtente">
+                      <option th:each="membro : ${listaMembri}"
+                              th:value="${membro.idUtente}"
+                              th:text="${membro.nome} + ' ' + ${membro.cognome}"></option>
+                    </select>
+                  </td>
+                  <td>
+                    <input type="text" name="ruolo"/>
+                  </td>
+                </form>
+                <td><button class="mwa-button" name="button-aggiungi-membro" style="visibility: hidden;">+</button></td>
+              </tr>
+            </table>
+        </div>
+	 	<div th:object="${progetto}">
+		 	<table th:if="${tipoUtente != 'MembroTeam' and progetto.getStato().toString() != 'Concluso' }" name="update-table" style="width: 100%;">
+	          <tr>
+	            <td><button class="mwa-button" name="button-modifica">Modifica</button></td>
+	            <td><button class="mwa-button" name="button-salva" disabled>Salva</button></td>
+	          </tr>
+	        </table>
+	 	</div>
+      </div>
+                
+    </div>
+  </body>
+</html>

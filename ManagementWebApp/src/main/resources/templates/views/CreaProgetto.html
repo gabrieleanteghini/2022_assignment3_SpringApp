@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<title>Progetti</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+<link rel="stylesheet" th:href="@{/css/form_style.css}">
+<link rel="stylesheet" th:href="@{/css/Style_DettaglioProgetto.css}">
+<script	src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script type="text/javascript" th:src="@{/js/ProgettiDR.js}"></script>
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a class="navbar-brand">MWA</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+          	<a class="nav-link" th:href=@{/Home(idUtente=${idUtente})}>Home <span class="sr-only">(current)</span></a> 
+          </li>
+        </ul>
+       </div>
+    </nav>
+    
+	<div class="center">
+		<h1>Nuovo Progetto</h1>
+		<div class="informazioni-progetto" th:object="${progetto}">
+			<form name="form-info-progetto" class="mwa-form"
+				th:action="@{/Home/Progetti/CreaProgetto?idUtente={idUtente}(idUtente=${idUtente})}"
+				method="post" modelAttribute="Progetto">
+				<div class="txt_field">
+				    <input type="text" th:field="*{nomeProgetto}" maxlength="255" />
+					<span></span> <label class="fixed_label">Nome</label> 
+				</div>
+				<div class="txt_field">
+				
+					 <textarea th:field="*{descrizioneProgetto}" maxlength="255"></textarea>
+					 <span></span>
+					 <label class="fixed_label">Descrizione</label>
+				</div>
+				<div class="txt_field">
+					<input type="number" th:field="*{costo}" /> <span></span> <label
+						class="fixed_label">Costo</label>
+				</div>
+
+				<div class="txt_field">
+					<input type="date" th:field="*{dataInizio}" /> <span></span> <label
+						class="fixed_label">Data Inizio</label>
+				</div>
+
+				<div class="txt_field">
+					<input type="date" th:field="*{dataFine}"/> <span></span> <label class="fixed_label">Data
+						Fine</label>
+				</div>
+				<div class="txt_field">
+					<label class="fixed_label">Project Manager (Successi - Fallimenti)</label>
+					<select	class = "select-option" name="idProjectManager">
+						<option th:each="pm : ${projectManagers}"
+							th:value="${pm.idUtente}"
+							th:text="${pm.nome} + ' ' + ${pm.cognome} + ' (' + ${pm.progettiCompletatiConSuccesso} + ' - ' + ${pm.progettiCompletatiConEccesso + ')'}" >
+						</option>
+					</select>
+					<span></span>
+				</div>
+				<div th:object="${progetto}">
+		 			<table>
+	          			<tr>
+	            			<button class="mwa-button" name="button-salva">Salva</button>           
+	          			</tr>
+	        		</table>
+	 			</div>
+				
+			</form>
+		</div>
+	</div>
+</body>
+</html>

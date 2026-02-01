@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<title>Login</title>
+<link rel="stylesheet" th:href="@{/css/Style_Login.css}">
+</head>
+<body>
+	<div class="center">
+		<h1>MWA</h1>
+		<form th:action="@{/}" method="post">
+
+			<div class="txt_field">
+				<input name="email" type="email" required id="email"> <span></span>
+				<label>Email</label>
+			</div>
+
+			<div class="txt_field">
+				<input name="password" type="password" required id="password">
+				<span></span> <label>Password</label>
+			</div>
+
+			<input type="submit" value="Login">
+			<div class="error" th:if="${utenteNonEsiste == 'ERRORE: l''utente inserito non esiste'}">
+				<div th:text="${utenteNonEsiste}"></div>
+			</div>
+
+		</form>
+	</div>
+
+</body>
+</html>

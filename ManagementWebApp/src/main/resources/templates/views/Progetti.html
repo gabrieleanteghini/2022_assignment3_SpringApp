@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <title>Progetti</title>
+    <!--<link rel="stylesheet" th:href="@{/style.css}">-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/form_style.css}">
+    <link rel="stylesheet" th:href="@{/css/Style_Progetti.css}">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script type="text/javascript" th:src="@{/js/ProgettiDR.js}"></script>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a class="navbar-brand">MWA</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+          	<a class="nav-link" th:href=@{/Home(idUtente=${idUtente})}>Home <span class="sr-only">(current)</span></a> 
+          </li>
+        </ul>
+       </div>
+    </nav>
+
+    <div class="center">
+      <h1>Progetti</h1>  
+      <table>
+      <tr>   
+      <td>
+      <div th:if="${tipoUtente == 'DirectorOfProjectManagement'}">
+        <form method="get" th:action="@{/Home/Progetti/CreaProgetto}">
+          <input type="hidden" name="idUtente" th:value="${idUtente}"/>
+          <button class="mwa-button button-new-project">+</button>
+        </form>
+     </div>
+     </td>
+     <td>
+     <div th:if="${tipoUtente == 'DirectorOfProjectManagement'}">
+          <button class = "ricerca-progetti mwa-button" >&#x1F50E;</button>
+     </div>
+     <div  class = "box-ricerca">
+     	<label>Seleziona il metodo di ricerca:</label>
+		<select name="metodo-di-ricerca">
+		    <option value="Nome">Nome</option>
+		    <option value="Stato">Stato</option>
+		    <option value="ProjectManager">Project Manager</option>
+		    <option value="MembroTeam">Membro Team</option>
+		</select>
+		
+		<form method="post" th:action="@{/Home/Progetti/RicercaProgetti}">
+			<div name ="ricerca-nome">
+				<input type="text" placeholder="Nome progetto..." name="NomeProgetto">
+			</div>
+			
+			<div name ="ricerca-stato">
+				<label>Seleziona lo stato:</label>
+					<select name="StatoProgetto">
+						<option value=""></option>
+					    <option value="Non_Partito">Non Partito</option>
+					    <option value="Concluso">Concluso</option>
+					    <option value="Attivo">Attivo</option>
+					</select>
+			</div>
+
+			<div name ="ricerca-project-manager" th:if="${tipoUtente == 'DirectorOfProjectManagement'}">
+				<label>Seleziona il project manager:</label>
+					<select name="projectManager_idUtente">
+						<option value=""></option>
+					    <option  th:each="projectManager: ${projectManagers}" th:value="${projectManager.idUtente}" th:text="${projectManager.Nome} + ' ' + ${projectManager.Cognome}"></option>
+					</select>
+			</div>
+			
+			<div name ="ricerca-membro-team" th:if="${tipoUtente != 'MembroTeam'}">
+				<label>Seleziona il membro del team:</label>
+					<select name="membroTeam_idUtente">
+						<option value=""></option>
+					    <option th:each="membro: ${membri}" th:value="${membro.idUtente}" th:text="${membro.Nome} + ' ' + ${membro.Cognome}"></option>
+					</select>
+			</div>
+				<input name = "idUtente" th:value = "${idUtente}" type = "hidden">
+				<input name = "tipoUtente" th:value = "${tipoUtente}" type = "hidden">
+  				<button>Ricerca</button>
+		</form>
+     </div>
+     </td>
+     </tr>
+     </table>
+      <div class="lista-progetti">
+        <!--Lista dei progetti mostrati-->
+        <div class="blocco-progetto" th:each="progetto: ${progetti}">
+          <a th:href="@{/Home/Progetti/DettaglioProgetto?idProgetto={idProgetto}&idUtente={idUtente}&tipoUtente={tipoUtente}(idProgetto=${progetto.idProgetto}, idUtente=${idUtente}, tipoUtente=${tipoUtente})}" 
+            class="nome-progetto" th:text="${progetto.nomeProgetto}"></a>
+            <div th:if="${progetto.getStato().toString() == 'Attivo'}">
+            	<p th:text="${progetto.getStato()}" style="color: #009999; font-size: large;"></p>
+            </div>
+            <div th:if="${progetto.getStato().toString() == 'Concluso'}">
+            	<p th:text="${progetto.getStato()}" style="color: #1a1aff; font-size: large;"></p>
+            </div>
+            <div th:if="${progetto.getStato().toString() == 'Non_Partito'}">
+            	<p th:text="${progetto.getStato()}" style="color: #b82e8a; font-size: large;"></p>
+            </div>
+          <div class="tooltip">
+            <div class="bottone-tooltip-icona"></div>
+            <div class="tooltiptext" th:text="${progetto.descrizioneProgetto}"></div>
+          </div>
+        </div>
+      </div>
+
+      
+
+    </div>
+  </body>
+</html>

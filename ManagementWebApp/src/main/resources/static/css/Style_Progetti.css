@@ -1,0 +1,160 @@
+body{
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(120deg,#2980b9, #8e44ad);
+  height: 100vh;
+  overflow: hidden;
+}
+.center{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 10px 10px 15px rgba(0,0,0,0.05);
+}
+.center h1{
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid silver;
+  color: #2980b9;
+}
+
+/* Tooltip container */
+.tooltip {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    margin: 0px 0px 0px 0px;
+    border-bottom: 0px dotted black; /* If you want dots under the hoverable text */
+    bottom: -20%;
+  }
+
+  /* Tooltip text */
+  .tooltip .tooltiptext {
+    visibility: hidden;
+    display: none;
+    max-width: 300px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 6px;
+  
+    word-wrap: break-word;
+
+    /* Position the tooltip text */
+    position: absolute;
+    z-index: 1;
+    top: 125%;
+    left: 50%;
+    margin-left: -60px;
+  
+    /* Fade in tooltip */
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  /* Tooltip arrow */
+  .tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+    transform: rotate(180deg);
+  }
+
+  .lista-progetti
+  {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+  }
+  .lista-progetti > .blocco-progetto {
+    background-color: #f1f1f1;
+    max-width: 20%;
+    margin: 5px 5px 0px 5px;
+    padding: 20px 20px 0px 20px;
+    font-size: 30px;
+    border-radius: 6px;
+    border: none;
+    outline: 0;
+    word-wrap: break-word;
+  }
+  .bottone-tooltip
+  {
+    position: absolute;
+    width: 100%;
+    right: 50%;
+    bottom: -10%;
+    height: 5%;
+    width: 100%;
+    margin: 0 0 0 0;
+    background-color: #555;
+  }
+  .bottone-tooltip-icona
+  {
+    position: relative;
+    left:50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    width: 0; 
+    height: 0; 
+    bottom: -10%;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;  
+    border-top: 20px solid rgb(77, 77, 77);
+    margin: 0 0 0 0;
+    cursor: pointer;
+  }
+  .ricerca-progetti
+  {
+    position: absolute;
+    top: 30px;
+    right: 70px;
+    padding: 10px;
+    height: fit-content;
+    width: fit-content;
+  }
+  .box-ricerca
+  {
+    position: absolute;
+    top: 50%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 0px 50px rgb(0 0 0 / 100%);
+    display: none;
+  }
+  .center .button-new-project
+  {
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    padding: 10px;
+    height: fit-content;
+    width: fit-content;
+  }	
+  
+  .nome-progetto
+  {
+    text-align: center;
+    text-decoration: none;
+  }
+  /*.nome-progetto:visited
+  {
+    text-decoration: none;
+  }*/
+  .nome-progetto:hover
+  {
+    color:#2980b9;
+  }

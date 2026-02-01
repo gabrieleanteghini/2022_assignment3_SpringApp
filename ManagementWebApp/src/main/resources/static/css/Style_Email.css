@@ -1,0 +1,71 @@
+body{
+    padding: 0;
+    background: linear-gradient(120deg,#2980b9, #8e44ad);
+  }
+
+  .center{
+    position: absolute;
+    /*top: 50%;*/
+    margin-top: 10%;
+    left: /*50%;*/15%;
+    /*transform: translate(-50%, -50%);*/
+    width: 70%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 10px 10px 15px rgba(0,0,0,0.05);
+  }
+
+  .center h1{
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid silver;
+    color: #2980b9;
+  }
+
+  /*FINE LAYOUT PAGINA PRINCIPALE*/
+
+.anteprima-messaggio
+{
+    width: 90%;
+    overflow:hidden;
+    margin-left: 20px;
+    max-height: 30px;
+}
+
+.messaggio
+{
+    padding: 10px 10px 10px 30px;
+    background: #2691d9;
+    margin-bottom: 10px;
+    margin-left: 3%;
+    margin-right: 3%;
+    border-radius: 25px;
+    font-size: 24px;
+    color: #e9f4fb;
+    cursor: pointer;
+}
+
+.messaggio div
+{
+    margin-bottom: 5px;
+}
+
+.center .button-new-mail
+{
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    padding: 10px;
+    height: fit-content;
+    width: fit-content;
+}
+
+.center .button-write-mail{
+  position: absolute;
+    top: 30px;
+    right: 60px;
+    padding: 10px;
+    height: fit-content;
+    width: fit-content;
+
+}

@@ -1,0 +1,16 @@
+create table DirectorOfProjectManagement (idUtente integer not null, primary key (idUtente)) engine=InnoDB;
+create table Email (idEmail integer not null auto_increment, Messaggio varchar(255) not null, destinatarioEmail_idUtente integer not null, mittenteEmail_idUtente integer not null, primary key (idEmail)) engine=InnoDB;
+create table MembroTeam (idUtente integer not null, primary key (idUtente)) engine=InnoDB;
+create table MembroTeam_Progetto (idProgetto integer not null, idUtente integer not null, Ruolo varchar(255) not null, primary key (idProgetto, idUtente)) engine=InnoDB;
+create table Progetto (idProgetto integer not null auto_increment, Costo float(23) not null, CostoEffettivo float(23) not null, DataFine date not null, DataFineEffettiva date, DataInizio date not null, DescrizioneProgetto varchar(255) not null, NomeProgetto varchar(255) not null, StatoProgetto smallint not null, projectManager_idUtente integer not null, primary key (idProgetto)) engine=InnoDB;
+create table ProjectManager (ProgettiCompletatiConEccesso integer not null, ProgettiCompletatiRientratiNeiLimiti integer not null, idUtente integer not null, primary key (idUtente)) engine=InnoDB;
+create table Utente (idUtente integer not null auto_increment, Cognome varchar(255) not null, Email varchar(255) not null, Nome varchar(255) not null, Password varchar(255) not null, primary key (idUtente)) engine=InnoDB;
+alter table Utente add constraint UK_db89hb89mcgh6e2dcgdnikytw unique (Email);
+alter table DirectorOfProjectManagement add constraint FK1d2i14wcmogv5h8r2q3m3om8j foreign key (idUtente) references Utente (idUtente);
+alter table Email add constraint FKh14lryvtvynqur6u36nsgj5nv foreign key (destinatarioEmail_idUtente) references Utente (idUtente);
+alter table Email add constraint FKk0ixy1fj3mu32c3b67cuv1806 foreign key (mittenteEmail_idUtente) references Utente (idUtente);
+alter table MembroTeam add constraint FKhxliatwx2pq4cxjhoyto06mnn foreign key (idUtente) references Utente (idUtente);
+alter table MembroTeam_Progetto add constraint FK739109705nlxk03ihxww4asja foreign key (idUtente) references MembroTeam (idUtente);
+alter table MembroTeam_Progetto add constraint FKfl6hpdh2r0j35rmgev29ovxfs foreign key (idProgetto) references Progetto (idProgetto);
+alter table Progetto add constraint FK6l0xc9ad00c4ea2smsdei2uie foreign key (projectManager_idUtente) references ProjectManager (idUtente);
+alter table ProjectManager add constraint FK3lh11u6kypyvpdj7sbowvxshn foreign key (idUtente) references Utente (idUtente);
